@@ -6,6 +6,8 @@
 Search Agent → Reader Agent → Writer Chain → Critic Chain
 ```
 
+![ResearchForge UI](assets/screenshot.png)
+
 ## Overview
 
 Given a topic, ResearchForge runs it through four stages:
@@ -23,6 +25,8 @@ The result of each stage is collected into a shared state dict and can be inspec
 MAS_RESEARCH_AGENT/
 ├── .streamlit/
 │   └── config.toml      # Streamlit theme (dark, orange accent)
+├── assets/
+│   └── screenshot.png    # App screenshot used in this README
 ├── .env                  # API keys (not committed)
 ├── .gitignore
 ├── agents.py              # Agent/chain builders: build_search_agent, build_reader_agent, writer_chain, crtic_chain

@@ -40,7 +40,7 @@ writer_prompt = ChatPromptTemplate.from_messages([
      """
      Write a detailed research report on the topic below.
 
-     opic: {topic}
+     Topic: {topic}
 
      Research Gathered:
      {research}

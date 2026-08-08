@@ -21,7 +21,7 @@ def web_search(query: str) -> str:
     Returns Titles, URLs, and Snippets of the top results.
     """
     # Search the web and get the top 5 relevant results
-    tavily_results = tavily_client.search(query=query, num_results=5)
+    tavily_results = tavily_client.search(query=query, max_results=5)
 
     output = []
 

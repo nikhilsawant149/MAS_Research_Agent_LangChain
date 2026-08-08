@@ -4,17 +4,16 @@
 
 # ----------------------------------------------------------
 # Core LangChain ecosystem
+# create_agent (used in agents.py) is a LangChain v1 API,
+# not available in 0.x — pin the major version explicitly.
 # ----------------------------------------------------------
-langchain>=0.3.0
-langchain-core>=0.3.0
-langchain-community>=0.3.0
-langchain-openai>=0.2.0
-langchain-mistralai>=0.2.0
-langchain-text-splitters>=0.3.0
+langchain>=1.0.0,<2.0.0
+langchain-core>=1.0.0,<2.0.0
+langchain-openai>=0.3.0
 langgraph>=0.2.0
 
 # ----------------------------------------------------------
-# LLM providers
+# LLM provider
 # ----------------------------------------------------------
 openai>=1.50.0
 mistralai>=1.0.0
@@ -25,13 +24,10 @@ mistralai>=1.0.0
 tavily-python>=0.5.0
 
 # ----------------------------------------------------------
-# Web scraping / exact page data extraction
+# Web scraping / page content extraction
 # ----------------------------------------------------------
 beautifulsoup4>=4.12.0
-lxml>=5.0.0
-html5lib>=1.1
 requests>=2.32.0
-httpx>=0.27.0
 
 # ----------------------------------------------------------
 # Environment variables and configuration
@@ -39,35 +35,11 @@ httpx>=0.27.0
 python-dotenv>=1.0.1
 
 # ----------------------------------------------------------
-# Data validation / structured LLM output
+# Data validation / structured tool schemas
+# (used internally by @tool to build arg schemas from
+# function signatures, even though not imported directly)
 # ----------------------------------------------------------
 pydantic>=2.8.0
-pydantic-settings>=2.4.0
-typing-extensions>=4.12.0
-
-# ----------------------------------------------------------
-# Tokenization / LLM utilities
-# ----------------------------------------------------------
-tiktoken>=0.7.0
-tenacity>=8.5.0
-
-# ----------------------------------------------------------
-# Data processing
-# ----------------------------------------------------------
-pandas>=2.2.0
-numpy>=1.26.0
-
-# ----------------------------------------------------------
-# JSON / HTML / Markdown processing
-# ----------------------------------------------------------
-markdown>=3.7
-html2text>=2024.2.26
-
-# ----------------------------------------------------------
-# Async / concurrent web requests
-# ----------------------------------------------------------
-aiohttp>=3.10.0
-anyio>=4.4.0
 
 # ----------------------------------------------------------
 # Logging / terminal output
@@ -79,11 +51,37 @@ rich
 # ----------------------------------------------------------
 streamlit
 
+# ==========================================================
+# Optional — uncomment only if/when you actually add these
+# ==========================================================
+
 # ----------------------------------------------------------
-# Development / Jupyter support
+# Optional: second LLM provider (Mistral)
+# Uncomment if you actually wire a Mistral model into agents.py
 # ----------------------------------------------------------
-ipykernel>=6.29.0
-jupyter>=1.1.0
+# langchain-mistralai>=0.2.0
+# mistralai>=1.0.0
+
+# ----------------------------------------------------------
+# Optional: LangChain community integrations
+# Uncomment if you use a langchain_community tool/loader
+# (e.g. TavilySearchResults, UnstructuredURLLoader, etc.)
+# instead of the raw tavily-python client used today
+# ----------------------------------------------------------
+# langchain-community>=0.3.0
+
+# ----------------------------------------------------------
+# Optional: stricter HTML parsing
+# Uncomment if BeautifulSoup needs "lxml" or "html5lib"
+# instead of the built-in "html.parser" used today
+# ----------------------------------------------------------
+# lxml>=5.0.0
+# html5lib>=1.1
+
+# ----------------------------------------------------------
+# Optional: text chunking for RAG / long-document handling
+# ----------------------------------------------------------
+# langchain-text-splitters>=0.3.0
 
 # ----------------------------------------------------------
 # Optional: LangChain observability / tracing
@@ -106,6 +104,27 @@ jupyter>=1.1.0
 
 # ----------------------------------------------------------
 # Optional: advanced webpage/browser automation
-# Use only when BeautifulSoup + requests/httpx are not enough
+# Use only when BeautifulSoup + requests are not enough
+# (e.g. JS-rendered pages)
 # ----------------------------------------------------------
 # playwright>=1.45.0
+
+# ----------------------------------------------------------
+# Optional: async / concurrent web requests
+# Uncomment if agents.py or tools.py adds async tool calls
+# ----------------------------------------------------------
+# aiohttp>=3.10.0
+# anyio>=4.4.0
+
+# ----------------------------------------------------------
+# Optional: data processing
+# Uncomment if you add tabular data handling/export
+# ----------------------------------------------------------
+# pandas>=2.2.0
+# numpy>=1.26.0
+
+# ----------------------------------------------------------
+# Optional: JSON / HTML / Markdown post-processing
+# ----------------------------------------------------------
+# markdown>=3.7
+# html2text>=2024.2.26
